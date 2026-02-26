@@ -1,0 +1,80 @@
+[gd_scene load_steps=13 format=3 uid="uid://dv50afgvnvp06"]
+
+[ext_resource type="PackedScene" uid="uid://cox2bm74m36rs" path="res://enemyBase.tscn" id="1_7dv5h"]
+[ext_resource type="Texture2D" uid="uid://p327jvyvnomf" path="res://assets/slime-sprite-frame.png" id="2_pdd5q"]
+[ext_resource type="Script" uid="uid://f7dbi7bnhrgi" path="res://libs/actor.gd" id="3_6bgmw"]
+[ext_resource type="Script" uid="uid://ctat1s22c0rir" path="res://libs/Stats.gd" id="4_1myub"]
+
+[sub_resource type="Resource" id="Resource_7dv5h"]
+script = ExtResource("4_1myub")
+life_points = 150
+attack_value = 30
+tag = ""
+speed = 100.0
+metadata/_custom_type_script = "uid://ctat1s22c0rir"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4l1t8"]
+atlas = ExtResource("2_pdd5q")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jayke"]
+atlas = ExtResource("2_pdd5q")
+region = Rect2(1000, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2002g"]
+atlas = ExtResource("2_pdd5q")
+region = Rect2(1500, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppcr1"]
+atlas = ExtResource("2_pdd5q")
+region = Rect2(500, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bratd"]
+atlas = ExtResource("2_pdd5q")
+region = Rect2(2000, 0, 500, 500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4l1t8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4l1t8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jayke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2002g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppcr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bratd")
+}],
+"loop": true,
+"name": &"move",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5jc4t"]
+size = Vector2(69, 60)
+
+[node name="Actor" type="CharacterBody2D"]
+position = Vector2(-5, 0)
+collision_layer = 5
+collision_mask = 32
+script = ExtResource("3_6bgmw")
+stats = SubResource("Resource_7dv5h")
+metadata/_custom_type_script = "uid://f7dbi7bnhrgi"
+
+[node name="EnemyBase" parent="." node_paths=PackedStringArray("character", "actor") instance=ExtResource("1_7dv5h")]
+modulate = Color(0.360784, 0, 0.807843, 1)
+position = Vector2(-1, -2)
+score = 100
+sprite_frames = SubResource("SpriteFrames_4l1t8")
+collision_shape = SubResource("RectangleShape2D_5jc4t")
+character = NodePath("..")
+actor = NodePath("..")
+
+[connection signal="tree_exited" from="." to="EnemyBase" method="_on_tree_exited"]
+[connection signal="tree_exited" from="EnemyBase" to="EnemyBase" method="_on_tree_exited"]

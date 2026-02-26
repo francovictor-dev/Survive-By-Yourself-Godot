@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=3 uid="uid://pfh5c8iyrgeh"]
+
+[ext_resource type="Script" uid="uid://f7dbi7bnhrgi" path="res://libs/actor.gd" id="1_j00pa"]
+[ext_resource type="Script" uid="uid://ctat1s22c0rir" path="res://libs/Stats.gd" id="2_w4ert"]
+[ext_resource type="PackedScene" uid="uid://cox2bm74m36rs" path="res://enemyBase.tscn" id="3_bopf1"]
+[ext_resource type="Texture2D" uid="uid://b0kaiv00supj2" path="res://assets/zombie-sprite-frame.png" id="5_w4ert"]
+
+[sub_resource type="Resource" id="Resource_7dv5h"]
+script = ExtResource("2_w4ert")
+life_points = 160
+attack_value = 25
+tag = ""
+speed = 40.0
+metadata/_custom_type_script = "uid://ctat1s22c0rir"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j00pa"]
+atlas = ExtResource("5_w4ert")
+region = Rect2(500, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4ert"]
+atlas = ExtResource("5_w4ert")
+region = Rect2(1000, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bopf1"]
+atlas = ExtResource("5_w4ert")
+region = Rect2(1500, 0, 500, 500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4l1t8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j00pa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4ert")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bopf1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4ert")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5jc4t"]
+size = Vector2(69, 60)
+
+[node name="Actor" type="CharacterBody2D"]
+position = Vector2(1, 2)
+collision_layer = 5
+collision_mask = 32
+script = ExtResource("1_j00pa")
+stats = SubResource("Resource_7dv5h")
+metadata/_custom_type_script = "uid://f7dbi7bnhrgi"
+
+[node name="EnemyBase" parent="." node_paths=PackedStringArray("character", "actor") instance=ExtResource("3_bopf1")]
+position = Vector2(-1, -2)
+score = 200
+sprite_frames = SubResource("SpriteFrames_4l1t8")
+collision_shape = SubResource("RectangleShape2D_5jc4t")
+character = NodePath("..")
+actor = NodePath("..")
+
+[connection signal="tree_exited" from="." to="EnemyBase" method="_on_tree_exited"]
+[connection signal="tree_exited" from="EnemyBase" to="EnemyBase" method="_on_tree_exited"]

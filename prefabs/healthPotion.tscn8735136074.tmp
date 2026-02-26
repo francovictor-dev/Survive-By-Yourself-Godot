@@ -1,0 +1,155 @@
+[gd_scene load_steps=10 format=3 uid="uid://pm5sclux4vkd"]
+
+[ext_resource type="Script" uid="uid://c5cn62wp3lnor" path="res://libs/itens.gd" id="1_h8pah"]
+[ext_resource type="Texture2D" uid="uid://bcutjyv1fwnne" path="res://assets/images/mushroom.png" id="2_fql0k"]
+[ext_resource type="AudioStream" uid="uid://bb56qrma4yis7" path="res://assets/sounds/sfx_recover.ogg" id="3_fql0k"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h8pah"]
+radius = 19.0
+height = 66.0
+
+[sub_resource type="Animation" id="Animation_fql0k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_h8pah"]
+resource_name = "floating"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(-2.5, -2.5, 2),
+"update": 0,
+"values": [Vector2(0, 15), Vector2(0, -15), Vector2(0, 15)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.25, 1.25), Vector2(1, 1), Vector2(1.25, 1.25), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 1, 0.466667, 1), Color(1, 1, 1, 1), Color(0, 1, 0.466667, 1), Color(1, 1, 1, 1), Color(0, 1, 0.466667, 1), Color(1, 1, 1, 1), Color(0, 1, 0.466667, 1), Color(1, 1, 1, 1), Color(0, 1, 0.466667, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fql0k"]
+_data = {
+&"RESET": SubResource("Animation_fql0k"),
+&"floating": SubResource("Animation_h8pah")
+}
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_h8pah"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h8pah"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(10, 30, 1)
+emission_shape = 3
+emission_box_extents = Vector3(2, 0.5, 1)
+angular_velocity_min = -1.60933e-05
+angular_velocity_max = -1.60933e-05
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
+radial_velocity_min = -2.23517e-05
+radial_velocity_max = -2.23517e-05
+gravity = Vector3(0, -50, 0)
+scale_min = 0.0
+scale_max = 5.0
+color = Color(0, 1, 0.466667, 1)
+hue_variation_min = -0.08
+hue_variation_max = 0.1
+anim_offset_max = 0.6609
+turbulence_noise_strength = 0.0
+turbulence_initial_displacement_min = 1.49012e-06
+turbulence_initial_displacement_max = 1.49012e-06
+
+[node name="HealthPotion" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "animation", "collision", "sound") groups=["itens"]]
+light_mask = 8
+z_index = 1
+position = Vector2(-1, 0)
+collision_layer = 8
+script = ExtResource("1_h8pah")
+iten_name = null
+type = "health_cure"
+value = 40
+sprite = NodePath("Sprite2D")
+animation = NodePath("AnimationPlayer")
+collision = NodePath("CollisionShape2D")
+sound = NodePath("Sound")
+metadata/_custom_type_script = "uid://c5cn62wp3lnor"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_h8pah")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+light_mask = 8
+z_index = 1
+texture = ExtResource("2_fql0k")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fql0k")
+}
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(0, 17)
+texture = SubResource("CanvasTexture_h8pah")
+process_material = SubResource("ParticleProcessMaterial_h8pah")
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_fql0k")

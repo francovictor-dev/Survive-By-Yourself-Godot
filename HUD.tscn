@@ -1,0 +1,130 @@
+[gd_scene load_steps=6 format=3 uid="uid://bmhrl57uj61xi"]
+
+[ext_resource type="Script" uid="uid://ccjse3l22wtx5" path="res://hud.gd" id="1_k5de2"]
+[ext_resource type="Texture2D" uid="uid://ysmyso6rhnmw" path="res://assets/images/progress_bar_back.png" id="2_vow1y"]
+[ext_resource type="Texture2D" uid="uid://bc77y4wxunsua" path="res://assets/images/progress_bar_filled.png" id="3_ne771"]
+[ext_resource type="Texture2D" uid="uid://cfg5efguhaor7" path="res://assets/images/progress_bar_over.png" id="3_xxqia"]
+[ext_resource type="FontFile" uid="uid://bhgw4vc822cjq" path="res://assets/fonts/Xolonium-Regular.ttf" id="5_xxqia"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_k5de2")
+
+[node name="Game" type="Node2D" parent="."]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Game"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 1420.0
+offset_bottom = 420.0
+scale = Vector2(0.169719, 0.154751)
+size_flags_horizontal = 0
+max_value = 200.0
+texture_under = ExtResource("2_vow1y")
+texture_over = ExtResource("3_xxqia")
+texture_progress = ExtResource("3_ne771")
+
+[node name="ScoreLabel" type="Label" parent="Game"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 475.0
+offset_top = 20.0
+offset_right = 605.0
+offset_bottom = 59.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("5_xxqia")
+theme_override_font_sizes/font_size = 32
+text = "Pontos:"
+
+[node name="ScoreValue" type="Label" parent="Game"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 610.0
+offset_top = 20.0
+offset_right = 730.0
+offset_bottom = 59.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("5_xxqia")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="TimerLabel" type="Label" parent="Game"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1060.0
+offset_top = 20.0
+offset_right = 1180.0
+offset_bottom = 59.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("5_xxqia")
+theme_override_font_sizes/font_size = 32
+text = "00:00"
+
+[node name="Timer" type="Timer" parent="Game"]
+
+[node name="Menu" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="Menu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -329.0
+offset_top = -119.0
+offset_right = 329.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("5_xxqia")
+theme_override_font_sizes/font_size = 76
+text = "Survive Yourself"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Menu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -329.0
+offset_top = -20.0
+offset_right = 329.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("5_xxqia")
+theme_override_font_sizes/font_size = 32
+text = "Maior Ponto: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Menu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = 90.0
+offset_right = 46.0
+offset_bottom = 137.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("5_xxqia")
+theme_override_font_sizes/font_size = 32
+text = "Start"
+
+[connection signal="timeout" from="Game/Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Menu/Button" to="." method="_on_button_pressed"]

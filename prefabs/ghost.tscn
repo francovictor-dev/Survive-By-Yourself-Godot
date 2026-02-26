@@ -1,0 +1,57 @@
+[gd_scene load_steps=10 format=3 uid="uid://cdl6ko17d132v"]
+
+[ext_resource type="Script" uid="uid://f7dbi7bnhrgi" path="res://libs/actor.gd" id="1_jesoi"]
+[ext_resource type="Script" uid="uid://ctat1s22c0rir" path="res://libs/Stats.gd" id="2_wlc1u"]
+[ext_resource type="PackedScene" uid="uid://cox2bm74m36rs" path="res://enemyBase.tscn" id="3_60rsg"]
+[ext_resource type="Texture2D" uid="uid://kfi8k84k70t7" path="res://assets/ghost-sprite-frame.png" id="4_jesoi"]
+
+[sub_resource type="Resource" id="Resource_7dv5h"]
+script = ExtResource("2_wlc1u")
+life_points = 600
+attack_value = 40
+tag = ""
+speed = 100.0
+metadata/_custom_type_script = "uid://ctat1s22c0rir"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlc1u"]
+atlas = ExtResource("4_jesoi")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60rsg"]
+atlas = ExtResource("4_jesoi")
+region = Rect2(500, 0, 500, 500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4l1t8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlc1u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60rsg")
+}],
+"loop": true,
+"name": &"move",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5jc4t"]
+size = Vector2(69, 60)
+
+[node name="Actor" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 5
+collision_mask = 32
+script = ExtResource("1_jesoi")
+stats = SubResource("Resource_7dv5h")
+metadata/_custom_type_script = "uid://f7dbi7bnhrgi"
+
+[node name="EnemyBase" parent="." node_paths=PackedStringArray("character", "actor") instance=ExtResource("3_60rsg")]
+position = Vector2(-1, -2)
+score = 150
+sprite_frames = SubResource("SpriteFrames_4l1t8")
+collision_shape = SubResource("RectangleShape2D_5jc4t")
+character = NodePath("..")
+actor = NodePath("..")
+
+[connection signal="tree_exited" from="." to="EnemyBase" method="_on_toxic_slime_tree_exited"]
+[connection signal="tree_exited" from="EnemyBase" to="EnemyBase" method="_on_tree_exited"]
